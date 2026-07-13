@@ -1,0 +1,12 @@
+[Unit]
+Description=Initial Setup Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=python3 /opt/initial-setup/service.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
