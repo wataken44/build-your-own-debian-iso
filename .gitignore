@@ -1,8 +1,8 @@
 # project specific
 
-injects/opt/preseed.cfg
-injects/opt/initial-setup/entrypoint.sh
-injects/opt/initial-setup/*.txt
+/injects/
+preseed.cfg
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

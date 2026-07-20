@@ -1,0 +1,50 @@
+
+# locale
+d-i debian-installer/locale string ja_JP.UTF-8
+
+# keymap
+d-i keyboard-configuration/xkb-keymap select jp
+
+d-i netcfg/choose_interface select auto
+d-i netcfg/get_hostname string debian
+
+d-i mirror/country string manual
+d-i mirror/http/hostname string deb.debian.org
+d-i mirror/http/directory string /debian
+
+d-i clock-setup/utc boolean true
+d-i time/zone string Asia/Tokyo
+
+# do not root login
+d-i passwd/root-login boolean false
+
+d-i passwd/make-user boolean true
+d-i passwd/user-fullname string zundamon
+d-i passwd/username string zundamon
+d-i passwd/user-password password zundamochi
+d-i passwd/user-password-again password zundamochi
+
+d-i partman-auto/method string regular
+d-i partman-auto/choose_recipe select atomic
+d-i partman/confirm boolean true
+d-i partman/confirm_nooverwrite boolean true
+
+tasksel tasksel/first multiselect standard
+
+d-i pkgsel/include string python3 sudo
+
+# auto install grub
+d-i grub-installer/only_debian boolean true
+d-i grub-installer/with_other_os boolean true
+d-i grub-installer/bootdev string default
+
+
+# auto reboot
+d-i finish-install/reboot_in_progress note
+
+
+d-i preseed/late_command string \
+    cp -r /cdrom/opt/initial-setup /target/opt/ ;\
+    cp /cdrom/opt/initial-setup/initial-setup.service /target/etc/systemd/system/; \
+    in-target systemctl enable initial-setup.service; \
+    in-target usermod -aG sudo zundamon
