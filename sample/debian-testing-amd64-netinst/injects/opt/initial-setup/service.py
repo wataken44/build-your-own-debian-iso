@@ -5,17 +5,31 @@
 
 """
 
-import sys
-import os
 import logging
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+
 
 logger = logging.getLogger(__name__)
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__)) + "/"
 
+CHECK_URL_LIST = [
+    "http://deb.debian.org/",
+    "https://www.debian.org/",
+    "https://www.yahoo.co.jp/",
+    "https://github.com/",
+]
+CHECK_INTERVAL = 30
+CHECK_COUNT = 16
+
 
 def main():
     configure_logger()
+    wait_for_network()
     check_done()
 
     run_script()
@@ -30,6 +44,28 @@ def configure_logger():
         format="%(asctime)s [%(levelname)s] %(message)s",
         level=logging.INFO,
     )
+
+
+def wait_for_network():
+    for x in range(CHECK_COUNT):
+        for url in CHECK_URL_LIST:
+            logger.info("check connectivity to %s (%d/%d)" % (url, x + 1, CHECK_COUNT))
+            req = urllib.request.Request(url, method="HEAD")
+            req.add_header("User-Agent", "Mozilla/5.0")
+
+            try:
+                _ = urllib.request.urlopen(req, timeout=10)
+                logger.info("connected to %s" % url)
+                return
+            except Exception as e:
+                logger.info(str(e))
+
+        time.sleep(CHECK_INTERVAL)
+
+    logger.info(
+        "no network connectivity. exit. initial-setup service will run in next reboot"
+    )
+    sys.exit(0)
 
 
 def check_done():
@@ -68,7 +104,9 @@ def reboot():
 
 def execute(cmd):
     logger.info(cmd)
-    os.system(cmd)
+    proc = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+
+    logger.info(f"rc: {proc.returncode}\nstdout: {proc.stdout}\nstderr: {proc.stderr}")
 
 
 if __name__ == "__main__":

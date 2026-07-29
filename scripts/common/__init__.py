@@ -9,7 +9,6 @@ ROOT_DIR = os.path.abspath(os.path.dirname(__file__) + "/../../") + "/"
 SCRIPTS_DIR = ROOT_DIR + "scripts/"
 INJECTS_DIR = ROOT_DIR + "injects/"
 WORK_DIR = "/tmp/byodi-work/"
-MOUNT_DIR = WORK_DIR + "cdrom/"
 ISOROOT_DIR = WORK_DIR + "isoroot/"
 
 DEFAULT_XORRISO_OPTION = "-as mkisofs -r -V 'custom debian' -R -J -joliet-long -b isolinux/isolinux.bin -c isolinux/boot.cat -boot-load-size 4 -boot-info-table -no-emul-boot -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot"

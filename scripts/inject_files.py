@@ -12,12 +12,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from common import (
-    ISOROOT_DIR,
-    INJECTS_DIR,
-    configure_logger,
-    is_root_or_die,
-)
+from common import ISOROOT_DIR, INJECTS_DIR, configure_logger, is_root_or_die
 
 
 def main():

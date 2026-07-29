@@ -15,8 +15,8 @@ from common import (
     ISOROOT_DIR,
     configure_logger,
     execute,
-    is_root_or_die,
     get_xorriso_option,
+    is_root_or_die,
 )
 
 
