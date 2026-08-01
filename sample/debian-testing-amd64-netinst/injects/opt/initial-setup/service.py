@@ -82,12 +82,18 @@ def run_script():
     fn1 = BASE_DIR + "entrypoint.py"
     fn2 = BASE_DIR + "entrypoint.sh"
 
+    ok = False
+
     if os.path.exists(fn1):
-        execute(f"{sys.executable} {fn1}")
+        ok = execute(f"{sys.executable} {fn1}")
     elif os.path.exists(fn2):
-        execute(f"/bin/bash {fn2}")
+        ok = execute(f"/bin/bash {fn2}")
     else:
         logger.error(f"entrypoint not found({fn1} or {fn2})")
+
+    if not ok:
+        logger.error("script exited with rc != 0")
+        sys.exit(0)
 
 
 def self_destruct():
@@ -107,6 +113,8 @@ def execute(cmd):
     proc = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 
     logger.info(f"rc: {proc.returncode}\nstdout: {proc.stdout}\nstderr: {proc.stderr}")
+
+    return proc.returncode == 0
 
 
 if __name__ == "__main__":
